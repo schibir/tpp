@@ -86,7 +86,7 @@ export function tankWeaponType(type) {
 }
 
 export function bulletVelocity(type) {
-    return type & (BULLET.SINGLE | BULLET.DOUBLE) ? 7.2 : 2.88;
+    return type & (BULLET.SINGLE | BULLET.DOUBLE) ? 8 : 3.6;
 }
 
 export function bulletDamage(type) {

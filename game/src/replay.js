@@ -298,7 +298,7 @@ export default class Replay {
         this.playbackFrame++;
         return this.playbackFrame < this.frameNumber;
     }
-    save() {
+    save(saveToClipboard) {
         const buffer = new RawBuffer();
         buffer.addUint32(this.random_seed);
         buffer.addBits(3, this.level);         // 0 - 5
@@ -340,10 +340,12 @@ export default class Replay {
         console.log(`Replay = ${replayRef}`);
         console.log(`Replay size = ${base64.length}`);
 
-        const type = "text/plain";
-        const blob = new Blob([replayRef], { type });
-        const data = [new ClipboardItem({ [type]: blob })];
-        navigator.clipboard.write(data);
+        if (saveToClipboard) {
+            const type = "text/plain";
+            const blob = new Blob([replayRef], { type });
+            const data = [new ClipboardItem({ [type]: blob })];
+            navigator.clipboard.write(data);
+        }
 
         // test
         const loadReplay = LocalStorage.loadReplay(key);

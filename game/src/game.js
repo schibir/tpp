@@ -90,10 +90,6 @@ export default class Game {
         this.canvas = canvas;
         this.mode = params.mode;
 
-        const { mapWidth, mapHeight } = getMapSize();
-        this.mapWidth = mapWidth - 2;       // board
-        this.mapHeight = mapHeight - 2;     // board
-
         this.event = new Event();
         this.particles = new ParticleManager(this.event);
         this.tanks = new TankManager(currentDifficulty, this.event, this.mode);
@@ -168,7 +164,7 @@ export default class Game {
             this.changeMenu(this.gameoverMenu);
         });
         this.event.on("levelComplete", () => {
-            if (this.replay) this.replay.save();
+            if (this.replay) this.replay.save(false);
             this.levelComplete = true;
             this.changeMenu(this.completeMenu);
         });
@@ -276,10 +272,11 @@ export default class Game {
             this.update();
             this.currentLevel = (this.currentLevel + 1) % 6 | 0;
             this.level = null;
+            this.levelComplete = false;
         }
         if (key === "R".charCodeAt(0) && this.menu && this.menu.replayCopiedMenu) {
             this.changeMenu(this.menu.replayCopiedMenu);
-            if (this.replay) this.replay.save();
+            if (this.replay) this.replay.save(true);
         }
     }
     onkeyup(key) {
