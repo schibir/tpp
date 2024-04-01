@@ -217,6 +217,7 @@ class Tank extends Entity {
             const old = this.velocity;
             this.velocity = tankVelocity(TANK.BMP);
             if (this.type > TANK.TANK2) this.vel = this.velocity;
+            if (this.pendingVel > 0.01) this.pendingVel = this.velocity;
             return old < 2;
         }
         case ITEM.FIREBALL: {
