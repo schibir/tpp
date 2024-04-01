@@ -192,8 +192,6 @@ export default class Game {
         const timeOffset = this.startPauseTime ? Date.now() - this.startPauseTime : 0;
         const currentTime = Date.now() - this.pauseTime - timeOffset - this.startLevelTime;
 
-        if (currentTime > LEVEL_TIME) this.event.emit("endOfTime");
-
         // clearing
         if (this.menu) this.level.clearEntity(this.menu.entity);
         this.tanks.clear(this.level);
@@ -202,7 +200,7 @@ export default class Game {
         this.items.clear(this.level);
 
         // updating
-        while (currentTime >= this.updateTime) {
+        while (currentTime > this.updateTime) {
             this.tanks.update(this.level, this.bullets, this.updateTime);
             this.bullets.update(this.level, this.updateTime);
             this.items.update(this.tanks, this.updateTime);
@@ -217,6 +215,7 @@ export default class Game {
                 if (this.replay) this.replay.processPlayers(this.players);
             }
             this.updateTime++;
+            if (this.updateTime > LEVEL_TIME) this.event.emit("endOfTime");
         }
 
         this.particles.update(this.level);
