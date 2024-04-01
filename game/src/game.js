@@ -90,10 +90,6 @@ export default class Game {
         this.canvas = canvas;
         this.mode = params.mode;
 
-        const { mapWidth, mapHeight } = getMapSize();
-        this.mapWidth = mapWidth - 2;       // board
-        this.mapHeight = mapHeight - 2;     // board
-
         this.event = new Event();
         this.particles = new ParticleManager(this.event);
         this.tanks = new TankManager(currentDifficulty, this.event, this.mode);
@@ -168,7 +164,7 @@ export default class Game {
             this.changeMenu(this.gameoverMenu);
         });
         this.event.on("levelComplete", () => {
-            if (this.replay) this.replay.save();
+            if (this.replay) this.replay.save(false);
             this.levelComplete = true;
             this.changeMenu(this.completeMenu);
         });
@@ -196,8 +192,6 @@ export default class Game {
         const timeOffset = this.startPauseTime ? Date.now() - this.startPauseTime : 0;
         const currentTime = Date.now() - this.pauseTime - timeOffset - this.startLevelTime;
 
-        if (currentTime > LEVEL_TIME) this.event.emit("endOfTime");
-
         // clearing
         if (this.menu) this.level.clearEntity(this.menu.entity);
         this.tanks.clear(this.level);
@@ -206,7 +200,7 @@ export default class Game {
         this.items.clear(this.level);
 
         // updating
-        while (currentTime >= this.updateTime) {
+        while (currentTime > this.updateTime) {
             this.tanks.update(this.level, this.bullets, this.updateTime);
             this.bullets.update(this.level, this.updateTime);
             this.items.update(this.tanks, this.updateTime);
@@ -221,6 +215,7 @@ export default class Game {
                 if (this.replay) this.replay.processPlayers(this.players);
             }
             this.updateTime++;
+            if (this.updateTime > LEVEL_TIME) this.event.emit("endOfTime");
         }
 
         this.particles.update(this.level);
@@ -276,10 +271,11 @@ export default class Game {
             this.update();
             this.currentLevel = (this.currentLevel + 1) % 6 | 0;
             this.level = null;
+            this.levelComplete = false;
         }
         if (key === "R".charCodeAt(0) && this.menu && this.menu.replayCopiedMenu) {
             this.changeMenu(this.menu.replayCopiedMenu);
-            if (this.replay) this.replay.save();
+            if (this.replay) this.replay.save(true);
         }
     }
     onkeyup(key) {
