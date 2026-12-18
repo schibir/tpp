@@ -265,7 +265,7 @@ export default class Replay {
     }
     saveHeader(buffer) {
         buffer.addUint32(this.random_seed);
-        buffer.addBits(3, this.level);         // 0 - 5
+        buffer.addBits(3, this.level);         // 0 - 6
         buffer.addBits(4, this.difficulty);    // 0 - 15
         buffer.addBits(4, this.life);          // 0 - inf, but 15 impossible
         buffer.addBits(9, this.scores);        // max scores for levelup = 400
@@ -330,7 +330,7 @@ export default class Replay {
 
         buffer.done();
 
-        const base64 = `~${buffer.toBase64()}`;
+        const base64 = `${buffer.toBase64()}`;
         const key = "replay1";
         LocalStorage.saveReplay(key, base64);
         const replayRef = `${window.location.origin}${window.location.pathname}?mode=replay&base64=${base64}`;
@@ -394,9 +394,8 @@ export default class Replay {
         };
         this.playbackFrame = 0;
 
-        console.assert(base64 && base64.charAt(0) === "~", "Unsupported replay format");
         const load = new RawBuffer();
-        load.fromBase64(base64.slice(1));
+        load.fromBase64(base64);
         const playerTypes = this.loadHeader(load);
         playerTypes.forEach((type) => {
             this.players[type] = {

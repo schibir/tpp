@@ -269,7 +269,7 @@ export default class Game {
         if (this.levelComplete && key === " ".charCodeAt(0)) {
             this.changeMenu(null);
             this.update();
-            this.currentLevel = (this.currentLevel + 1) % 6 | 0;
+            this.currentLevel = (this.currentLevel + 1) % 7 | 0;
             this.level = null;
             this.levelComplete = false;
         }
