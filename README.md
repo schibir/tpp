@@ -16,12 +16,7 @@ Play it here: https://schibir.github.io/tpp/
   clear six handcrafted levels.
 - **No external art assets** — every sprite, tile, particle, and texture is
   generated at runtime in `game/src/gener/`.
-- **Destructible environments** — brick walls, concrete blocks, grass, water,
-  lava, and bridges affect movement, visibility, and bullets.
-- **Enemy variety and difficulty tiers** — different tank types, weapons, and
-  spawn behaviour across four difficulty presets.
 - **Local two-player co-op** — share the keyboard or plug in gamepads.
-- **Power-ups** — extra life, grenade, zombie, star, speed, and fireball.
 - **Replay system** — record a run, share it as a URL, and play it back
   deterministically.
 - **Best-score persistence** — scores are stored in `localStorage`.
@@ -62,7 +57,7 @@ entities and bullets, then grass/particles, with the UI and menus drawn on top.
 
 ```
 game/
-  levels/            TMX level maps (level0.tmx ... level5.tmx)
+  levels/            TMX level maps (level0.tmx ... level6.tmx)
   src/
     main.js          Bootstrap, canvas sizing, URL parsing, gamepad input
     game.js          Game state, menus, update/draw loop
