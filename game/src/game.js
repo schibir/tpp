@@ -118,11 +118,11 @@ export default class Game {
             this.tanks.total_scores = this.playback.total_scores;
             this.tanks.items = this.playback.items;
 
-            for (const type in this.playback.players) {
+            Object.keys(this.playback.players).forEach((type) => {
                 this.players[type].life = this.playback.players[type].life;
                 if (this.playback.players[type].maxVelocity) this.players[type].velocity = tankVelocity(TANK.BMP);
                 this.players[type].weapon.setType(this.playback.players[type].weaponType);
-            }
+            });
 
             this.playback.leftItems.forEach((item) => {
                 this.items.addItem(item.type, item.cx, item.cy);
