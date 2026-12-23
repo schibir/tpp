@@ -105,9 +105,9 @@ class PlayerStateElem {
 class PlayerState {
     constructor() {
         this.movements = [];
-        this.shootes = [];
+        this.shots = [];
         this.movementsIndex = 0;
-        this.shootesIndex = 0;
+        this.shotsIndex = 0;
         this.lastState = 0;
     }
     checkPlayer(player, frame) {
@@ -116,7 +116,7 @@ class PlayerState {
             this.movements.push(new PlayerStateElem(frame, state));
             this.lastState = state;
         }
-        if (player.shoot) this.shootes.push(new PlayerStateElem(frame, player.shoot));
+        if (player.shoot) this.shots.push(new PlayerStateElem(frame, player.shoot));
     }
     applyPlayer(player, frame) {
         if (this.movementsIndex < this.movements.length) {
@@ -128,12 +128,12 @@ class PlayerState {
                 this.movementsIndex++;
             }
         }
-        if (this.shootesIndex < this.shootes.length) {
-            const shoot = this.shootes[this.shootesIndex];
+        if (this.shotsIndex < this.shots.length) {
+            const shoot = this.shots[this.shotsIndex];
             console.assert(shoot.frame >= frame);
             if (shoot.frame === frame) {
                 player.pendingShoot = true;
-                this.shootesIndex++;
+                this.shotsIndex++;
             }
         }
     }
@@ -194,11 +194,11 @@ class PlayerState {
     }
     toBuffer(buffer) {
         PlayerState.saveArray(buffer, this.movements, 3);
-        PlayerState.saveArray(buffer, this.shootes, 0);
+        PlayerState.saveArray(buffer, this.shots, 0);
     }
     fromBuffer(buffer) {
         this.movements = PlayerState.loadArray(buffer, 3);
-        this.shootes = PlayerState.loadArray(buffer, 0);
+        this.shots = PlayerState.loadArray(buffer, 0);
     }
 }
 
@@ -330,7 +330,7 @@ export default class Replay {
 
         buffer.done();
 
-        const base64 = `${buffer.toBase64()}`;
+        const base64 = buffer.toBase64();
         const key = "replay1";
         LocalStorage.saveReplay(key, base64);
         const replayRef = `${window.location.origin}${window.location.pathname}?mode=replay&base64=${base64}`;
@@ -369,13 +369,13 @@ export default class Replay {
             const loaded = load.playersState[type];
             const original = this.playersState[type];
             console.assert(loaded.movements.length === original.movements.length);
-            console.assert(loaded.shootes.length === original.shootes.length);
+            console.assert(loaded.shots.length === original.shots.length);
             for (let i = 0; i < loaded.movements.length; i++) {
                 console.assert(loaded.movements[i].frame === original.movements[i].frame);
                 console.assert(loaded.movements[i].value === original.movements[i].value);
             }
-            for (let i = 0; i < loaded.shootes.length; i++) {
-                console.assert(loaded.shootes[i].frame === original.shootes[i].frame);
+            for (let i = 0; i < loaded.shots.length; i++) {
+                console.assert(loaded.shots[i].frame === original.shots[i].frame);
             }
         });
         console.assert(load.leftItems.length === this.leftItems.length);

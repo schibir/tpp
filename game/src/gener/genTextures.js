@@ -464,18 +464,18 @@ export default class GenTextures {
 
         // fire
         const createFire = (size) => {
-            const koef = tileSize / size;
+            const coef = tileSize / size;
             const plume = new SimpleBuffer(size);
             for (let i = 0; i < size * 0.75 | 0; i++) {
                 const plumeStep = new SimpleBuffer(size);
-                plumeStep.normDist(koef * 0.75 - koef * 0.75 * i / (size * 0.75), 0, 0.5 - 2 * i / size);
+                plumeStep.normDist(coef * 0.75 - coef * 0.75 * i / (size * 0.75), 0, 0.5 - 2 * i / size);
                 plume.forBuf(plumeStep, (a, b) => a + b);
             }
             plume.normalize(0, 1);
 
             const fire = new SimpleBuffer(size);
             return fire
-                .normDist(koef, 0, 0.5)
+                .normDist(coef, 0, 0.5)
                 .clamp(0.1, 0.5)
                 .normalize(0, 1)
                 .forBuf(plume, (a, b) => a + b)
@@ -553,8 +553,8 @@ export default class GenTextures {
             .getColor([255, 512, 255], respawn);
 
         for (let i = 1; i < countAnimRespawn; i++) {
-            const koef = 0.3 * Math.sin(i / countAnimRespawn * Math.PI * 2);
-            this.respawn[i] = scaleImage(this.respawn[0], [1 + koef, 1 - koef]);
+            const coef = 0.3 * Math.sin(i / countAnimRespawn * Math.PI * 2);
+            this.respawn[i] = scaleImage(this.respawn[0], [1 + coef, 1 - coef]);
         }
 
         // Items
@@ -637,8 +637,8 @@ export default class GenTextures {
         const itemSpeed = getItemTemplateImg();
         itemSpeed.getContext("2d").drawImage(this.speedImg, 0, 0);
 
-        // knukle
-        const knukleCoord = [
+        // nuclear
+        const nuclearCoord = [
             [0.7, 0.53, 0.7, 0.33, 1],
             [0.6, 0.55, 0.6, 0.28, 1],
             [0.5, 0.53, 0.5, 0.23, 1],
@@ -651,24 +651,24 @@ export default class GenTextures {
             [0.5, 0.73, 0.7, 0.65, 2],
         ];
 
-        const knukle = new SimpleBuffer(tileSize * 2);
-        knukleCoord.forEach((coord) => {
-            const x1 = coord[0] * knukle.size | 0;
-            const y1 = coord[1] * knukle.size | 0;
-            const x2 = coord[2] * knukle.size | 0;
-            const y2 = coord[3] * knukle.size | 0;
+        const nuclear = new SimpleBuffer(tileSize * 2);
+        nuclearCoord.forEach((coord) => {
+            const x1 = coord[0] * nuclear.size | 0;
+            const y1 = coord[1] * nuclear.size | 0;
+            const x2 = coord[2] * nuclear.size | 0;
+            const y2 = coord[3] * nuclear.size | 0;
             const val = coord[4];
-            knukle.bresenham(x1, y1, x2, y2, val);
+            nuclear.bresenham(x1, y1, x2, y2, val);
         });
 
-        const knukleImg = knukle
+        const nuclearImg = nuclear
             .gaussian(step * 0.5 | 0)
             .clamp(0, 0.1)
             .normalize(0, 1)
-            .getColor([231, 215, 242], knukle);
+            .getColor([231, 215, 242], nuclear);
 
-        const itemKnukle = getItemTemplateImg();
-        itemKnukle.getContext("2d").drawImage(knukleImg, 0, 0);
+        const itemNuclear = getItemTemplateImg();
+        itemNuclear.getContext("2d").drawImage(nuclearImg, 0, 0);
 
         // star
         const createStar = () => {
@@ -757,7 +757,7 @@ export default class GenTextures {
 
         this.item = {
             [ITEM.LIFE]: itemLife,
-            [ITEM.KNUKLE]: itemKnukle,
+            [ITEM.NUCLEAR]: itemNuclear,
             [ITEM.ZOMBIE]: itemZombie,
             [ITEM.STAR]: itemStar,
             [ITEM.SPEED]: itemSpeed,
@@ -945,14 +945,14 @@ export default class GenTextures {
                     .perlin(2, 0.5)
                     .forEach(Math.abs);
 
-                const koef = 0.25 * (lvl + 1);
+                const coef = 0.25 * (lvl + 1);
                 const factor = i / ret.length;
                 const smoke = new SimpleBuffer(tileSize);
                 smoke
                     .normDist(1.5)
                     .normalize(0, 1)
                     .forBuf(smokeNoise, (a, b) => a * b)
-                    .normalize(0, koef * clamp(1.5 - 1.5 * factor, 0, 1));
+                    .normalize(0, coef * clamp(1.5 - 1.5 * factor, 0, 1));
 
                 if (i === 0 && lvl === 3) {
                     ret[i] = smoke.getColor2([255, 0, 0], [255, 255, 127], smoke);
@@ -995,7 +995,7 @@ export default class GenTextures {
         // text
         const itemText = {
             [ITEM.LIFE]: "Life",
-            [ITEM.KNUKLE]: "Knukle",
+            [ITEM.NUCLEAR]: "Nuclear",
             [ITEM.ZOMBIE]: "Friendly#fire",
             [ITEM.STAR]: "Star",
             [ITEM.SPEED]: "Speed",

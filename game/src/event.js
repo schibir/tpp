@@ -8,7 +8,7 @@ export default class Event {
             this.events[eventName] = [];
         }
         this.events[eventName].push({ callback });
-        console.assert(this.events[eventName].length < 10, "too many listeners");
+        console.assert(this.events[eventName].length < 10, "Too many listeners");
     }
     emit(eventName, ...param) {
         const event = this.events[eventName];

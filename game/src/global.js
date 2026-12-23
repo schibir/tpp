@@ -75,14 +75,14 @@ export const BULLET = {
 };
 
 export function tankWeaponType(type) {
-    const weaTable = [
+    const weaponTable = [
         BULLET.SIMPLE, BULLET.SIMPLE,
         BULLET.SIMPLE, BULLET.SIMPLE, BULLET.SINGLE,
         BULLET.SIMPLE, BULLET.POWER | BULLET.FIRE,
         BULLET.SIMPLE, BULLET.SIMPLE,
     ];
     console.assert(type >= TANK.TANK1 && type <= TANK.EAGLE, "Wrong tank type");
-    return weaTable[type];
+    return weaponTable[type];
 }
 
 export function bulletVelocity(type) {
@@ -99,17 +99,16 @@ export function bulletsCount(type) {
 
 export const ITEM = {
     LIFE: 0,
-    KNUKLE: 1,
+    NUCLEAR: 1,
     ZOMBIE: 2,
     STAR: 3,
     SPEED: 4,
     FIREBALL: 5,
 };
 
-export function getItem() {
-    const probs = [1, 2, 2, 2, 2, 2];
-    const ind = getProbability(probs);
-    return ind;
+export function getRandomItemType() {
+    const probabilities = [1, 2, 2, 2, 2, 2];
+    return getProbability(probabilities);
 }
 
 export function itemRespawnTime(difficulty) {

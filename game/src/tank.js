@@ -62,8 +62,8 @@ class Tank extends Entity {
             this.cy = mapHeight - 3;
             this.state = STATE.NORMAL;
         } else {
-            console.assert(this.type === TANK.RANDOM, "Should be unknown type of bot");
-            console.assert(level, "Need level object for generate position of bot");
+            console.assert(this.type === TANK.RANDOM, "Bot type must be unknown");
+            console.assert(level, "A level object is required to generate the bot position");
             this.type = botTypeProbability(this.difficulty);
             this.angle = 2;
             this.cy = 1;
@@ -79,7 +79,7 @@ class Tank extends Entity {
         this.dirTime = 0;
         this.shootTime = 0;
         this.changedDir = false;
-        this.maxlife = this.life;
+        this.maxLife = this.life;
     }
     clear(level) {
         level.clearEntity(this.state === STATE.GOD ? this.shield : this);
@@ -126,7 +126,7 @@ class Tank extends Entity {
         if (this.state === STATE.RESPAWN) {
             if (time > this.stateTime) {
                 this.state = STATE.GOD;
-                this.stateTime = time + 3000;     // time GOD;
+                this.stateTime = time + 3000;     // invulnerability time
                 this.shootTime = time + shootTime(this.difficulty);
 
                 for (let tank = this.collideTanks(tanks); tank; tank = this.collideTanks(tanks)) {
@@ -210,7 +210,7 @@ class Tank extends Entity {
             const old = this.weapon.type;
             this.weapon.inc();
             this.life = Math.min(this.life + 1, 6);
-            this.maxlife = this.life;
+            this.maxLife = this.life;
             return old !== this.weapon.type;
         }
         case ITEM.SPEED: {
@@ -280,7 +280,7 @@ export default class TankManager extends EntityManager {
                 if (tank.type <= TANK.TANK2) this.life++;
                 else this.life = Math.max(this.life - 1, 0);
                 break;
-            case ITEM.KNUKLE:
+            case ITEM.NUCLEAR:
             case ITEM.ZOMBIE: {
                 const isEnemy = (t) => ((t <= TANK.TANK2) !== (tank.type <= TANK.TANK2)) || (this.mode === "bench");
                 const damageVal = (tank.type <= TANK.TANK2) || (this.mode === "bench") ? -1 : 1;
@@ -288,7 +288,7 @@ export default class TankManager extends EntityManager {
                     if (bot.state > STATE.RESPAWN &&
                         isEnemy(bot.type) &&
                         bot.type !== TANK.EAGLE) {
-                        if (type === ITEM.KNUKLE) bot.damage(damageVal);
+                        if (type === ITEM.NUCLEAR) bot.damage(damageVal);
                         else bot.setZombie();
                     }
                 });
@@ -402,12 +402,12 @@ export default class TankManager extends EntityManager {
             bullets.collideTank(tank);
 
             // smoke
-            if (tank.state !== STATE.DEAD && tank.life < tank.maxlife && (Date.now() > tank.smokeTime)) {
+            if (tank.state !== STATE.DEAD && tank.life < tank.maxLife && (Date.now() > tank.smokeTime)) {
                 tank.smokeTime = Date.now() + 16;
                 let smoke = PART.SMOKE0;
                 if (tank.life === 1) smoke = PART.SMOKE3;
-                else if (tank.maxlife - tank.life === 1) smoke = PART.SMOKE0;
-                else if (tank.life / tank.maxlife > 0.5) smoke = PART.SMOKE1;
+                else if (tank.maxLife - tank.life === 1) smoke = PART.SMOKE0;
+                else if (tank.life / tank.maxLife > 0.5) smoke = PART.SMOKE1;
                 else smoke = PART.SMOKE2;
                 this.event.emit("particle", tank.cx, tank.cy, smoke);
             }
