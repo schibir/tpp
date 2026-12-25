@@ -11,7 +11,7 @@ const BRICK = 4;
 const BETON = 8;
 const WATER = 16;
 const GRASS = 32;
-const PREGRASS = 64;    // adjacent for grass
+const PREGRASS = 64;    // adjacent to grass
 const BRIDGEH = 128;
 const BRIDGEV = 256;
 const BRIDGE = BRIDGEH | BRIDGEV;
@@ -198,12 +198,12 @@ export class Level {
                 const parser = new DOMParser();
                 const xml = parser.parseFromString(reader.responseText, "text/xml");
 
-                console.assert(xml.childNodes.length === 1, "Count children must bu 1");
+                console.assert(xml.childNodes.length === 1, "Number of children must be 1");
 
                 const attrs = xml.childNodes[0].attributes;
                 console.assert(attrs.width.textContent === `${this.mapWidth}`);
                 console.assert(attrs.height.textContent === `${this.mapHeight}`);
-                console.assert(xml.childNodes[0].childNodes.length === 5, "Should be tileset and layer");
+                console.assert(xml.childNodes[0].childNodes.length === 5, "Should contain a tileset and layers");
                 console.assert(xml.childNodes[0].childNodes[3].childNodes.length === 3, "Should be data");
 
                 const data = xml
@@ -214,7 +214,7 @@ export class Level {
                     .split(/\s|,/)
                     .filter((val) => val !== "")
                     .map((val) => parseInt(val, 10));
-                console.assert(data.length === this.mapWidth * this.mapHeight, "Wrong count tiles");
+                console.assert(data.length === this.mapWidth * this.mapHeight, "Wrong number of tiles");
 
                 loadLevelFromArray(data);
 

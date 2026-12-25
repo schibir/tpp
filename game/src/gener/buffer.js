@@ -68,7 +68,7 @@ export default class SimpleBuffer {
         context.putImageData(imageData, 0, 0);
         return canvas;
     }
-    perlin(startFreq, koef) {
+    perlin(startFreq, coef) {
         const extrem = (freq, ampl) => {
             const dispersion = (rad) => mathRand(0, rad);
 
@@ -115,7 +115,7 @@ export default class SimpleBuffer {
                 }
             }
             freq *= 2;
-            ampl *= koef;
+            ampl *= coef;
         }
         while (freq < this.size);
 
@@ -161,11 +161,11 @@ export default class SimpleBuffer {
     }
     gaussianFast(srcBuf, radius, dir) {
         console.assert(this.size === srcBuf.size, "Sizes of buffers must be equal");
-        console.assert(this !== srcBuf, "Source buffer must does not be same with this");
+        console.assert(this !== srcBuf, "Source buffer must not be the same as this");
 
         for (let j = 0; j < this.size; j++) {
             for (let i = 0; i < this.size; i++) {
-                let kol = 0.0;
+                let totalWeight = 0.0;
                 let sum = 0.0;
                 for (let p = -radius; p <= radius; p++) {
                     let x = i + dir[0] * p;
@@ -174,18 +174,18 @@ export default class SimpleBuffer {
                     const sx = (x - i) / radius;
                     const sy = (y - j) / radius;
                     const r = Math.sqrt(sx * sx + sy * sy);
-                    const koef = norm(r * 3);
-                    kol += koef;
+                    const coef = norm(r * 3);
+                    totalWeight += coef;
 
                     if (x < 0) x += this.size;
                     if (y < 0) y += this.size;
                     if (x > this.size - 1) x -= this.size;
                     if (y > this.size - 1) y -= this.size;
 
-                    sum += koef * srcBuf.data[y * this.size + x | 0];
+                    sum += coef * srcBuf.data[y * this.size + x | 0];
                 }
                 const ind = i + j * this.size | 0;
-                this.data[ind] = sum / kol;
+                this.data[ind] = sum / totalWeight;
             }
         }
     }
@@ -198,7 +198,7 @@ export default class SimpleBuffer {
     }
     copy(src) {
         console.assert(this.size === src.size, "Sizes of buffers must be equal");
-        console.assert(this !== src, "Source buffer must does not be same with this");
+        console.assert(this !== src, "Source buffer must not be the same as this");
 
         for (let i = 0; i < this.size * this.size; i++) {
             this.data[i] = src.data[i];
@@ -267,12 +267,12 @@ export default class SimpleBuffer {
 
         return this;
     }
-    brick(countWidth, countHeight, alternat = true) {
+    brick(countWidth, countHeight, alternate = true) {
         const brickWidth = this.size / countWidth;
         const brickHeight = this.size / countHeight;
 
         for (let brickY = 0; brickY < countHeight; brickY++) {
-            const startX = (brickY % 2 | 0) && alternat ? (-brickWidth * 0.5 | 0) : 0;
+            const startX = (brickY % 2 | 0) && alternate ? (-brickWidth * 0.5 | 0) : 0;
             const startY = brickY * brickHeight | 0;
             for (let brickX = 0; brickX < countWidth; brickX++) {
                 const color = Math.random();
@@ -289,13 +289,13 @@ export default class SimpleBuffer {
 
         return this;
     }
-    brickMask(countWidth, countHeight, alternat = true) {
+    brickMask(countWidth, countHeight, alternate = true) {
         const brickWidth = this.size / countWidth;
         const brickHeight = this.size / countHeight;
 
         for (let brickY = 0; brickY < countHeight; brickY++) {
             const y = brickY * brickHeight | 0;
-            const startX = (brickY % 2 | 0) && alternat ? (-brickWidth * 0.5 | 0) : 0;
+            const startX = (brickY % 2 | 0) && alternate ? (-brickWidth * 0.5 | 0) : 0;
             this.bresenham(0, y, this.size, y, 1);
 
             for (let brickX = 0; brickX < countWidth; brickX++) {
@@ -313,8 +313,8 @@ export default class SimpleBuffer {
                 const x = ((i - this.size * 0.5) / (this.size * 0.5) + dx) / rad;
                 const y = ((j - this.size * 0.5) / (this.size * 0.5) + dy) / rad;
                 const r = Math.sqrt(x * x + y * y);
-                const koef = norm(r * 3);
-                this.data[j * this.size + i] = koef;
+                const coef = norm(r * 3);
+                this.data[j * this.size + i] = coef;
             }
         }
 
@@ -333,8 +333,8 @@ export default class SimpleBuffer {
                 } else if (Math.abs(x) > minRad) r = Math.abs(x) - minRad;
                 else if (Math.abs(y) > minRad) r = Math.abs(y) - minRad;
                 r /= rad;
-                const koef = norm(r * 3);
-                this.data[j * this.size + i] = koef;
+                const coef = norm(r * 3);
+                this.data[j * this.size + i] = coef;
             }
         }
         return this;

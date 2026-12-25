@@ -2,7 +2,7 @@
 import { getMapSize, Random } from "./utils";
 import { Entity, EntityManager } from "./entity";
 import {
-    STATE, TANK, tankRadius, getItem, itemRespawnTime,
+    STATE, TANK, tankRadius, getRandomItemType, itemRespawnTime,
 } from "./global";
 
 class Item extends Entity {
@@ -12,7 +12,7 @@ class Item extends Entity {
         const cy = Random.next((mapHeight - 4)) + 1 | 0;
         super(cx, cy);
 
-        this.type = getItem();
+        this.type = getRandomItemType();
         this.event = event;
     }
     draw(level) {

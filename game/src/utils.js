@@ -15,12 +15,12 @@ export class Random {
     }
 }
 
-export function rand(m, radius) {
-    return Random.next(2 * radius) - radius + m;
+export function rand(center, radius) {
+    return Random.next(2 * radius) - radius + center;
 }
 
-export function mathRand(m, radius) {
-    return Math.random() * (2 * radius) - radius + m;
+export function mathRand(center, radius) {
+    return Math.random() * (2 * radius) - radius + center;
 }
 
 export function clamp(a, min, max) {

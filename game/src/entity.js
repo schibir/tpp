@@ -19,9 +19,9 @@ export class Entity {
         return delta;
     }
     moveImpl(delta, sinFun, cosFun) {
-        const koef = 80.0 / 1024.0 / 25;
-        const dx = cosFun(this.angle) * this.vel * delta * koef;
-        const dy = sinFun(this.angle) * this.vel * delta * koef;
+        const coef = 80.0 / 1024.0 / 25;
+        const dx = cosFun(this.angle) * this.vel * delta * coef;
+        const dy = sinFun(this.angle) * this.vel * delta * coef;
         this.cx += dx;
         this.cy += dy;
     }
@@ -31,9 +31,9 @@ export class Entity {
     moveEx(delta) {
         this.moveImpl(delta, Math.sin, Math.cos);
     }
-    collide(other, mySizeKoef, otherSizeKoef) {
+    collide(other, mySizeCoef, otherSizeCoef) {
         if (this === other) return false;
-        const minRadius = this.size * mySizeKoef * 0.5 + other.size * otherSizeKoef * 0.5;
+        const minRadius = this.size * mySizeCoef * 0.5 + other.size * otherSizeCoef * 0.5;
         return (Math.abs(this.cx - other.cx) <= minRadius &&
                 Math.abs(this.cy - other.cy) <= minRadius);
     }

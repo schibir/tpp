@@ -118,11 +118,11 @@ export default class Game {
             this.tanks.total_scores = this.playback.total_scores;
             this.tanks.items = this.playback.items;
 
-            for (const type in this.playback.players) {
+            Object.keys(this.playback.players).forEach((type) => {
                 this.players[type].life = this.playback.players[type].life;
                 if (this.playback.players[type].maxVelocity) this.players[type].velocity = tankVelocity(TANK.BMP);
                 this.players[type].weapon.setType(this.playback.players[type].weaponType);
-            }
+            });
 
             this.playback.leftItems.forEach((item) => {
                 this.items.addItem(item.type, item.cx, item.cy);
@@ -247,11 +247,11 @@ export default class Game {
             this.changeMenu(this.pauseMenu);
         }
     }
-    forcepause() {
+    forcePause() {
         if (this.startPauseTime) return;
         this.pause();
     }
-    onkeydown(key) {
+    onKeyDown(key) {
         if (key === "P".charCodeAt(0)) this.pause();
         if (this.mode === "replay") return;
         for (let p = 0; p < 2; p++) {
@@ -278,7 +278,7 @@ export default class Game {
             if (this.replay) this.replay.save(true);
         }
     }
-    onkeyup(key) {
+    onKeyUp(key) {
         if (this.mode === "replay") return;
         for (let p = 0; p < 2; p++) {
             if (this.players[p] && key in keyToAngle[p]) {
@@ -294,20 +294,20 @@ export default class Game {
             }
         }
     }
-    gpAxes(x, y) {
+    gamepadAxes(x, y) {
         if (this.mode === "replay") return;
         if (!this.players[0] || !this.axes) return;
 
         const key = [y < -0.5, x > 0.5, y > 0.5, x < -0.5];
         for (let a = 0; a < 4; a++) {
             if (this.axes[a] !== key[a]) {
-                if (key[a]) this.onkeydown(angleToKey[a]);
-                else this.onkeyup(angleToKey[a]);
+                if (key[a]) this.onKeyDown(angleToKey[a]);
+                else this.onKeyUp(angleToKey[a]);
                 this.axes[a] = key[a];
             }
         }
     }
-    gpButton(pressed) {
+    gamepadButton(pressed) {
         if (this.mode === "replay") return;
         if (!this.players[0] || !this.shootKeyPress) return;
 

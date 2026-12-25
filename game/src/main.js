@@ -119,8 +119,8 @@ function main() {
         for (let i = 0; i < gamepads.length; i++) {
             const gp = gamepads[i];
             if (gp) {
-                game.gpAxes(gp.axes[0], gp.axes[1]);
-                game.gpButton(gp.buttons[1].pressed);
+                game.gamepadAxes(gp.axes[0], gp.axes[1]);
+                game.gamepadButton(gp.buttons[1].pressed);
             }
         }
 
@@ -133,16 +133,16 @@ function main() {
 
     // events
     document.onkeydown = (event) => {
-        game.onkeydown(event.keyCode);
+        game.onKeyDown(event.keyCode);
         event.preventDefault();
     };
     document.onkeyup = (event) => {
-        game.onkeyup(event.keyCode);
+        game.onKeyUp(event.keyCode);
         event.preventDefault();
     };
     document.onvisibilitychange = () => {
         if (document.visibilityState === "hidden") {
-            game.forcepause();
+            game.forcePause();
         }
     };
 }
