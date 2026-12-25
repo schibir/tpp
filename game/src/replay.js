@@ -9,7 +9,7 @@ class RawBuffer {
         this.currentOffset = 0;
         this.currentByte = 0;
         this.data = [];
-        this.base64 = "qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM1234567890*-";
+        this.base64 = "qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM1234567890*_";
     }
     saveByte() {
         console.assert(this.currentByte >= 0 && this.currentByte < 256);
